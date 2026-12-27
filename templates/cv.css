@@ -1,0 +1,68 @@
+@page { size: A4; margin: 14mm 16mm; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.32;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+a { color: #1a4f8b; text-decoration: none; }
+
+/* Name and contact block */
+h1 {
+  font-size: 22pt;
+  text-align: center;
+  margin: 0 0 4pt;
+  letter-spacing: 0.3pt;
+}
+h1 + p {
+  text-align: center;
+  font-size: 9pt;
+  margin: 0 0 2pt;
+  padding-bottom: 5pt;
+  border-bottom: 1.2pt solid #1a1a1a;
+}
+h1 + p a { color: #1a1a1a; margin: 0 6pt; white-space: nowrap; }
+.icon {
+  width: 9.5pt;
+  height: 9.5pt;
+  vertical-align: -1.5pt;
+  margin-right: 3pt;
+}
+h1 + p + p, h1 + p + p + p {
+  text-align: center;
+  font-size: 9.5pt;
+  margin: 3pt 0;
+}
+
+/* Sections */
+h2 {
+  font-size: 12pt;
+  text-transform: uppercase;
+  letter-spacing: 1pt;
+  color: #1a4f8b;
+  border-bottom: 0.8pt solid #1a4f8b;
+  padding-bottom: 2pt;
+  margin: 11pt 0 5pt;
+  break-after: avoid;
+}
+
+/* Roles / degrees */
+h3 {
+  font-size: 10.5pt;
+  margin: 7pt 0 0;
+  break-after: avoid;
+}
+h3 + p {
+  font-style: italic;
+  color: #555;
+  margin: 0 0 2pt;
+}
+
+p { margin: 3pt 0; }
+ul { margin: 2pt 0 4pt; padding-left: 15pt; }
+li { margin: 1.5pt 0; }
+li, h3 + p { break-inside: avoid; }
+strong { color: #111; }

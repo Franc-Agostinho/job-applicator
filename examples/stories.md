@@ -1,0 +1,13 @@
+# Stories
+
+<!-- 5–10 short accomplishments for cover letters and interviews.
+     Use the STAR shape: Situation, Task, Action, Result. Be concrete. -->
+
+## Story title (e.g. "Cut report generation from 2 days to 1 hour")
+- **Situation:** ...
+- **Task:** ...
+- **Action:** ...
+- **Result:** ... (numbers)
+- **Shows:** e.g. automation, ownership, Python, stakeholder management
+
+## ...
