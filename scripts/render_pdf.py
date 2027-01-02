@@ -39,7 +39,9 @@ def find_browser() -> str:
     for path in BROWSER_CANDIDATES:
         if Path(path).exists():
             return path
-    sys.exit("No Chrome or Edge found. Set JOB_APPLICATOR_BROWSER to the browser's path.")
+    sys.exit(
+        "No Chrome or Edge found. Set JOB_APPLICATOR_BROWSER to the browser's path."
+    )
 
 
 LIST_ITEM = re.compile(r"^\s*([-*+]|\d+\.)\s")
@@ -74,7 +76,7 @@ ICONS = {
         " 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0"
         " 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9"
         "h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24"
-        " 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z\"/>"
+        ' 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>'
     ),
     "github.com": _SVG.format(
         '<path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8'
