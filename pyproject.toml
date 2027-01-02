@@ -1,6 +1,6 @@
 [project]
 name = "job-applicator"
-version = "0.1.0"
+version = "0.1.1"
 description = "Job application assistant: tailored CVs and cover letters with Claude Code"
 readme = "README.md"
 requires-python = ">=3.14"
