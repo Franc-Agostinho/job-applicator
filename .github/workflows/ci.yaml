@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # Required status check: "ci / code-quality" (set in the "merge to dev" / "merge to main" rulesets on GitHub)
+  code-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      UV_LINK_MODE: copy
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: ".python-version"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Dependencies
+        run: uv sync --frozen
+
+      # -----------------------
+      # Code Formatting (Black)
+      # -----------------------
+      - name: Run Black
+        run: uv run --no-sync black --check scripts
+
+      # -----------------------
+      # Linting (Ruff)
+      # -----------------------
+      - name: Run Ruff
+        run: uv run --no-sync ruff check scripts
+
+      # -----------------------
+      # Type Checking (ty)
+      # -----------------------
+      - name: Run ty
+        run: uv run --no-sync ty check scripts
+
+      # No test suite or Dockerfile in this repo, so no pytest / docker-build jobs.

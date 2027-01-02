@@ -14,7 +14,9 @@ package = false
 
 [dependency-groups]
 dev = [
+    "black>=26.0.0",
     "ruff>=0.15.9",
+    "ty>=1.5.0",
 ]
 
 [tool.ruff]
@@ -70,3 +72,24 @@ docstring-code-format = false
 # This only has an effect when the `docstring-code-format` setting is
 # enabled.
 docstring-code-line-length = "dynamic"
+
+[tool.ty]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.rules]
+# Promote these rules to hard errors (names as of ty 1.5)
+import-not-found = "error"
+missing-attribute = "error"
+invalid-argument-type = "error"
+invalid-assignment = "error"
+invalid-explicit-return = "error"
+no-matching-overload = "error"
+incompatible-method-override = "error"
+not-callable = "error"
+not-subscriptable = "error"
+not-iterable = "error"
+unsupported-operator = "error"
+unknown-argument = "error"
+invalid-await = "error"

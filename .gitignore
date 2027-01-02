@@ -207,7 +207,6 @@ marimo/_lsp/
 __marimo__/
 
 # Local files
-uv.lock
 .vscode/
 
 # Job Applicator: personal data, never commit

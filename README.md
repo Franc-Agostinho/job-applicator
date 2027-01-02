@@ -95,12 +95,43 @@ If no browser is found, set `JOB_APPLICATOR_BROWSER` to the path of Chrome or Ed
 examples/         blank profile templates
 scripts/          render_pdf.py (Markdown → HTML → PDF)
 templates/        cv.css and letter.css
+.github/workflows CI, branch enforcement and version bump
+Makefile          make check: the CI checks, locally
 CLAUDE.md         the rules Claude follows
 profile/          your data            (gitignored)
 jobs/             one folder per job   (gitignored)
 output/           general CV output    (gitignored)
 applications.csv  application tracker  (gitignored)
 ```
+
+## CI/CD and branch workflow
+
+```
+feature/* ──PR──▶ dev ──PR──▶ main
+             │            │
+             │            └─ branch-enforcement (source must be dev) + CI
+             └─ CI: black · ruff · ty on scripts/
+                (merged) → version bump on dev + "vX.Y.Z" label
+```
+
+- The **version is only bumped on `dev`** (after a PR is merged); `main` promotes
+  the same commit, so the branches never diverge.
+- Bump level: label the PR `bump:major` / `bump:minor` / `bump:patch` to choose it.
+  Otherwise it's `major` if the PR body contains `BREAKING CHANGE`, `minor` if
+  files were added or removed under `scripts/`, `templates/` or `.claude/skills/`,
+  else `patch`.
+- The bump commit is pushed to `dev` with a **deploy key** (`DEPLOY_KEY` secret),
+  which is a bypass actor on the `merge to dev` ruleset.
+
+The rulesets are set on GitHub (**Settings → Rules → Rulesets**), not in the repo:
+
+| Ruleset | Branch | Requires | Bypass |
+| --- | --- | --- | --- |
+| `merge to dev` | `dev` | PR, `ci / code-quality` check, resolved review threads; merge or squash | deploy key (always), repo admin (PR only) |
+| `merge to main` | `main` | PR from `dev`, `branch-enforcement / enforce` + `ci / code-quality` checks, resolved review threads; merge commits only | deploy key (always), repo admin (always) |
+
+No approving review is required. Both rulesets also block deleting the branch
+and force-pushing. Run `make check` to run the CI checks locally.
 
 ## Privacy
 
